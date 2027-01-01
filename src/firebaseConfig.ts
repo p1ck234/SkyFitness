@@ -1,18 +1,24 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
 import { getStorage } from "firebase/storage";
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
+import { missingFirebaseEnv } from "./utils/firebaseEnvironment";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyD9Dmb_NQ2UnUrP5xJrdT5fAhIojhVdmm0",
-  authDomain: "skyprofitness-38202.firebaseapp.com",
-  projectId: "skyprofitness-38202",
-  storageBucket: "skyprofitness-38202.appspot.com",
-  messagingSenderId: "930726733549",
-  appId: "1:930726733549:web:71db3b5775bc55fa224ee4",
-  measurementId: "G-6C3P5XX8WQ",
-};
+const env = import.meta.env;
+const missing = missingFirebaseEnv(env);
+if (missing.length) {
+  throw new Error(`Missing Firebase configuration: ${missing.join(", ")}`);
+}
 
-const app = initializeApp(firebaseConfig);
-const storage = getStorage(app);
+const app = initializeApp({
+  apiKey: env.VITE_FIREBASE_API_KEY,
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: env.VITE_FIREBASE_APP_ID,
+});
 
-export { firebaseConfig, storage }; 
+export const storage = getStorage(app);
+export const auth = getAuth(app);
+export const db = getFirestore(app);

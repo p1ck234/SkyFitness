@@ -21,10 +21,13 @@ export const ImageComponent: React.FC<ImageComponentProps> = ({
 
   useEffect(() => {
     const fetchImage = async () => {
+      setIsLoading(true);
+      setImageUrl(null);
       try {
         const url = await getFileURL(filePath);
         setImageUrl(url);
       } catch (error) {
+        setIsLoading(false);
         if (onError) onError();
       }
     };

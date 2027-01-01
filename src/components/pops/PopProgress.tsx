@@ -5,6 +5,7 @@ import { useModal } from "@/context/modalContext";
 import { useNavigate } from "react-router-dom";
 import { useCourses } from "@/context/courseContext";
 import { Button } from "../shared/Button";
+import { clampExerciseCount, progressPercentage } from "@/utils/progress";
 
 interface Exercise {
   id: number;
@@ -22,47 +23,61 @@ const PopProgress = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [isLoading, setIsLoading] = useState(true); // Добавляем состояние для отслеживания загрузки данных
-  const [progress, setProgress] = useState<number[]>([]); // Состояние для прогресса
+  const [progress, setProgress] = useState<number[]>([]);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false); // Состояние для прогресса
 
   useEffect(() => {
     if (user && workout) {
       const fetchProgressData = async () => {
-        const db = getFirestore();
-        const userRef = doc(db, "dataUsers", user.uid);
-        const userSnap = await getDoc(userRef);
+        setErrorMessage(null);
+        setLoadFailed(false);
+        setProgress(workout.exercise?.map(() => 0) ?? []);
+        try {
+          const db = getFirestore();
+          const userRef = doc(db, "dataUsers", user.uid);
+          const userSnap = await getDoc(userRef);
 
-        if (userSnap.exists()) {
-          const userData = userSnap.data();
-          const courseId = parseInt(location.pathname.split("/")[2]);
+          if (userSnap.exists()) {
+            const userData = userSnap.data();
+            const courseId = parseInt(location.pathname.split("/")[2]);
 
-          const courseProgress = userData.courses_progress.find(
-            (course: any) => course.id_course === courseId
-          );
-
-          if (courseProgress) {
-            const workoutProgress = courseProgress.workouts_progress.find(
-              (wp: any) => wp.id_workout === workout.id
+            const courseProgress = userData.courses_progress?.find(
+              (course: any) => course.id_course === courseId
             );
 
-            if (workoutProgress) {
-              setProgress(
-                workout.exercise.map((exercise: Exercise) => {
-                  const exerciseProgress =
-                    workoutProgress.exercises_progress.find(
-                      (ep: any) => ep.id_exercise === exercise.id
-                    );
-                  return exerciseProgress?.count_completed || 0;
-                })
+            if (courseProgress) {
+              const workoutProgress = courseProgress.workouts_progress.find(
+                (wp: any) => wp.id_workout === workout.id
               );
-            } else {
-              setProgress(workout.exercise.map(() => 0));
+
+              if (workoutProgress) {
+                setProgress(
+                  workout.exercise.map((exercise: Exercise) => {
+                    const exerciseProgress =
+                      workoutProgress.exercises_progress.find(
+                        (ep: any) => ep.id_exercise === exercise.id
+                      );
+                    return exerciseProgress?.count_completed || 0;
+                  })
+                );
+              } else {
+                setProgress(workout.exercise.map(() => 0));
+              }
             }
           }
+        } catch (error) {
+          console.error("Unable to load workout progress", error);
+          setLoadFailed(true);
+          setErrorMessage("Не удалось загрузить прогресс. Закройте окно и попробуйте снова.");
+        } finally {
+          setIsLoading(false);
         }
-        setIsLoading(false); // Устанавливаем isLoading в false после завершения загрузки данных
       };
 
       fetchProgressData();
+    } else {
+      setIsLoading(false);
     }
   }, [user, workout]);
 
@@ -105,7 +120,7 @@ const PopProgress = () => {
     const totalExercises = calculateTotalExercisesInCourse(course);
     const completedExercises = calculateCompletedExercises(courseProgress);
 
-    return (completedExercises / totalExercises) * 100;
+    return progressPercentage(completedExercises, totalExercises);
   };
 
   const handleSave = async () => {
@@ -114,6 +129,7 @@ const PopProgress = () => {
     }
 
     setLoading(true);
+    setErrorMessage(null);
 
     const db = getFirestore();
     const userRef = doc(db, "dataUsers", user.uid);
@@ -133,9 +149,9 @@ const PopProgress = () => {
       const updatedProgress = workout.exercise.map(
         (exercise: Exercise, index: number) => ({
           id_exercise: exercise.id,
-          count_completed: Math.min(progress[index], exercise.count),
+          count_completed: clampExerciseCount(progress[index], exercise.count),
           max_count: exercise.count,
-          completed: progress[index] >= exercise.count,
+          completed: exercise.count > 0 && clampExerciseCount(progress[index], exercise.count) >= exercise.count,
         })
       );
 
@@ -171,9 +187,10 @@ const PopProgress = () => {
         });
       }
 
-      const course = courses.find((c: any) => c.id === courseId);
+      const course = courses.find((c) => String(c.id) === String(courseId));
 
       if (!course) {
+        setErrorMessage("Курс не найден.");
         return;
       }
 
@@ -196,6 +213,9 @@ const PopProgress = () => {
 
       if (onSave) onSave(); // Вызов функции onSave для обновления данных в ExersicesProgress
     } catch (error) {
+      console.error("Unable to save workout progress", error);
+      setErrorMessage("Не удалось сохранить прогресс. Попробуйте снова.");
+      return;
     } finally {
       setLoading(false);
     }
@@ -230,18 +250,20 @@ const PopProgress = () => {
               value={progress[index]}
               onChange={(e) => {
                 const newProgress = [...progress];
-                newProgress[index] = Math.min(
+                newProgress[index] = clampExerciseCount(
                   parseInt(e.target.value),
                   exercise.count
                 );
                 setProgress(newProgress);
               }}
+              min={0}
               max={exercise.count}
             />
           </div>
         ))}
+        {errorMessage && <p role="alert" className="mt-4 text-red-700">{errorMessage}</p>}
         <div className="flex justify-center mt-6">
-          <Button onClick={handleSave} disabled={loading}>
+          <Button onClick={handleSave} disabled={loading || loadFailed || !user || progress.length !== workout.exercise.length}>
             {loading ? "Загрузка..." : "Сохранить"}
           </Button>
         </div>

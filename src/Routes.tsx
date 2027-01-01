@@ -1,7 +1,6 @@
-import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { ProfilePage } from "./pages/profile";
 import Course from "./components/coursesBlock/Course";
-import { PopSelectWorkoutPage } from "./pages/popSelectWorkout";
 import { Exit } from "./pages/exit";
 import { PageLayout } from "./pages/pageLayout";
 import { Workouts } from "./pages/workouts";
@@ -39,9 +38,6 @@ export const AppRoutes: React.FC = () => {
         case constRoutes.REGISTRATION:
           openModal("register");
           break;
-        case constRoutes.SELECT_WORKOUTS:
-          openModal("select_workouts");
-          break;
         case constRoutes.EXIT:
           openModal("exit");
           break;
@@ -72,7 +68,7 @@ export const AppRoutes: React.FC = () => {
                   <Route path={constRoutes.PROFILE} element={<ProfilePage />} />
                   <Route
                     path={constRoutes.SELECT_WORKOUTS}
-                    element={<PopSelectWorkoutPage />}
+                    element={<Navigate to={constRoutes.PROFILE} replace />}
                   />
                   <Route path={constRoutes.EXIT} element={<Exit />} />
                 </Routes>
@@ -96,7 +92,6 @@ export const AppRoutes: React.FC = () => {
         />
       )}
 
-      {modalState === "select_workouts" && <PopSelectWorkoutPage />}
       {modalState === "exit" && <PopExit closeModal={closeModal} />}
       {modalState === "progress_update" && <PopProgress />}
       {modalState === "progress_success" && <PopProgressConfirm />}

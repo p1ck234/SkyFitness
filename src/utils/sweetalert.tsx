@@ -1,7 +1,4 @@
 import Swal from "sweetalert2";
-import withReactContent from "sweetalert2-react-content";
-
-const MySwal = withReactContent(Swal);
 
 type AlertType = "success" | "error" | "warning" | "info";
 
@@ -31,9 +28,9 @@ export const showAlert = ({
       "py-2 px-4 rounded-full bg-white text-black border border-black", // Добавлен класс для рамки
   },
 }: AlertOptions) => {
-  return MySwal.fire({
+  return Swal.fire({
     title,
-    html: `<p>${text}</p>`,
+    text,
     icon,
     confirmButtonText,
     cancelButtonText,

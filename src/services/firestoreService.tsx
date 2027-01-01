@@ -1,6 +1,5 @@
 // src/services/firestoreService.ts
 
-import { initializeApp } from "firebase/app";
 import {
   getFirestore,
   doc,
@@ -16,11 +15,8 @@ import {
   arrayUnion,
   arrayRemove,
 } from "firebase/firestore";
-import { firebaseConfig } from "../firebaseConfig";
+import { db } from "../firebaseConfig";
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
 
 // Get User
 export const getUser = async (uid: string) => {

@@ -32,7 +32,7 @@ export const PopSelectWorkouts = ({
           const userData = userSnap.data();
 
           const courseProgress = userData.courses_progress.find(
-            (course: any) => course.id_course === courseId
+            (course: any) => String(course.id_course) === courseId
           );
 
           if (courseProgress) {

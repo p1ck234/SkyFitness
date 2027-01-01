@@ -76,7 +76,7 @@ export const Profile = () => {
       {showSelectWorkouts && selectedCourse && (
         <PopSelectWorkouts
           workouts={selectedCourse?.workouts || []} // Передаем тренировки выбранного курса
-          courseId={Number(selectedCourse.id)} // Передаем идентификатор курса
+          courseId={String(selectedCourse.id)} // Передаем идентификатор курса
           onClose={handleCloseModal} // Закрытие попапа
         />
       )}

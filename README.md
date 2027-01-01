@@ -1,5 +1,7 @@
 # SkyFitness
 
+> The `release` branch serves a public, static homepage on Netlify. It shows the five fitness directions without connecting to Firebase, authentication, or account features. The complete React application and development instructions are maintained on `main`. For the public landing page alone, `npm ci` and `npm run build` are sufficient.
+
 SkyFitness is a Russian-language fitness web application for browsing course descriptions, signing in, saving courses to a personal profile and tracking workout progress. It uses React, TypeScript, Redux Toolkit, Vite, Tailwind CSS and Firebase.
 
 ## Quick start

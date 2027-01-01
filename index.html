@@ -2,18 +2,70 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkyFitnessPro</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link href="./src/styles.css" rel="stylesheet" />
+    <meta name="description" content="SkyFitness — направления для домашних тренировок: йога, танцевальный фитнес, бодифлекс, степ-аэробика и стретчинг." />
+    <meta name="theme-color" content="#fafaf7" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="stylesheet" href="/src/landing.css" />
+    <title>SkyFitness — тренировки дома</title>
   </head>
-
-  <body class="bg-customGray" id="heading-section">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header shell" id="top">
+      <a class="brand" href="#top" aria-label="SkyFitness — главная"><img src="/logo.svg" alt="SkyFitness" width="183" height="29" /></a>
+      <nav class="navigation" aria-label="Основная навигация">
+        <a href="#courses">Направления</a>
+        <a href="#about">О проекте</a>
+      </nav>
+    </header>
+    <main class="shell" id="main">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow">Домашний фитнес</p>
+          <h1 id="hero-heading">Движение —<br />часть твоего дня.</h1>
+          <p class="hero-description">Познакомься с разными направлениями фитнеса и выбери то, что подходит именно тебе.</p>
+          <a class="button primary" href="#courses">Выбрать направление <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art">
+          <img src="/img/runner.svg" alt="Спортсменка в движении" width="739" height="709" fetchpriority="high" />
+        </div>
+      </section>
+      <section class="catalog" id="courses" aria-labelledby="courses-heading">
+        <div class="section-heading">
+          <h2 id="courses-heading">Направления тренировок</h2>
+          <p>Пять разных подходов к движению.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course-card">
+            <img class="course-image" src="/img/theme_yoga.svg" alt="Иллюстрация направления йога" width="360" height="325" loading="lazy" decoding="async" />
+            <div class="course-content"><h3>Йога</h3><p>Практика, сочетающая движение, внимание к дыханию и работу с гибкостью.</p></div>
+          </article>
+          <article class="course-card">
+            <img class="course-image" src="/img/theme_danceFitness.svg" alt="Иллюстрация танцевального фитнеса" width="360" height="325" loading="lazy" decoding="async" />
+            <div class="course-content"><h3>Танцевальный фитнес</h3><p>Движение в ритме музыки, координация и динамичные танцевальные связки.</p></div>
+          </article>
+          <article class="course-card">
+            <img class="course-image" src="/img/theme_bodyflex.svg" alt="Иллюстрация направления бодифлекс" width="360" height="325" loading="lazy" decoding="async" />
+            <div class="course-content"><h3>Бодифлекс</h3><p>Направление, объединяющее дыхательные упражнения и элементы растяжки.</p></div>
+          </article>
+          <article class="course-card">
+            <img class="course-image" src="/img/theme_stepAirobic.svg" alt="Иллюстрация степ-аэробики" width="360" height="325" loading="lazy" decoding="async" />
+            <div class="course-content"><h3>Степ-аэробика</h3><p>Ритмичные движения с использованием специальной степ-платформы.</p></div>
+          </article>
+          <article class="course-card">
+            <img class="course-image" src="/img/theme_stretching.svg" alt="Иллюстрация направления стретчинг" width="360" height="325" loading="lazy" decoding="async" />
+            <div class="course-content"><h3>Стретчинг</h3><p>Упражнения, посвящённые подвижности тела и мягкой растяжке.</p></div>
+          </article>
+        </div>
+      </section>
+      <section class="about" id="about" aria-labelledby="about-heading">
+        <div><h2 id="about-heading">О SkyFitness</h2><p>SkyFitness — открытый проект о домашних тренировках. Сейчас доступен каталог направлений; полноценная платформа находится в разработке.</p></div>
+        <a class="button secondary" href="https://github.com/p1ck234/SkyFitness">Исходный код на GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <a class="brand footer-brand" href="#top"><img src="/logo.svg" alt="SkyFitness" width="183" height="29" /></a>
+      <a href="#top" class="back-to-top">Наверх ↑</a>
+    </footer>
   </body>
 </html>
